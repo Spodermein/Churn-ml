@@ -1,0 +1,59 @@
+Churn Prediction Project – Model Choices
+========================================
+
+Problem:
+--------
+We aim to predict customer churn (Yes/No) using the IBM Telco dataset. 
+The dataset is imbalanced (about 73% non-churn, 27% churn), so accuracy 
+alone is not a good measure. Instead, we focus on recall and F1-score 
+for the churn class (1), along with ROC-AUC.
+
+Models Tried:
+-------------
+
+1. Logistic Regression (Baseline)
+   - Simple linear model, fast to train, easy to interpret.
+   - Result: Accuracy ~80%, ROC-AUC ~0.84, Recall on churners ~0.56.
+   - Good baseline, but recall for churners is limited.
+
+2. Logistic Regression with class_weight="balanced"
+   - Adjusts penalty so the minority class (churners) matters more.
+   - Improves recall for churners, but may lower precision slightly.
+   - Useful when the business prefers to catch more churners at the 
+     expense of some false alarms.
+
+3. Random Forest Classifier
+   - Ensemble of decision trees, handles nonlinearities and interactions.
+   - Can achieve higher F1 and recall compared to plain logistic regression.
+   - With class_weight="balanced", it handles imbalance better.
+   - Downside: less interpretable, larger model size.
+
+4. Gradient Boosting (XGBoost)
+   - Powerful boosting algorithm, often best for tabular data.
+   - Typically higher ROC-AUC and recall.
+   - Slightly more complex to tune, but still trains fast on this dataset.
+
+Why These Models:
+-----------------
+- Logistic Regression is chosen as a **baseline**: interpretable, fast, 
+  and a common starting point for churn prediction.
+- Random Forest and XGBoost are chosen because churn prediction often 
+  involves nonlinear relationships between tenure, contract type, 
+  internet service, and charges. Tree-based ensembles can capture these 
+  patterns better.
+- Using class weights addresses the dataset's imbalance, ensuring that 
+  the model does not ignore churners.
+
+Next Steps:
+-----------
+- Fine-tune hyperparameters (grid search).
+- Try threshold tuning (e.g., lowering decision threshold from 0.5 to 0.35) 
+  to improve churn recall.
+- Add more engineered features (tenure buckets, charges/tenure ratios).
+- Deploy model with FastAPI or Streamlit for demo.
+
+Conclusion:
+-----------
+Logistic Regression gives a solid baseline. Random Forest or XGBoost 
+provide stronger recall and overall discrimination (higher ROC-AUC), 
+which is valuable when the business goal is to reduce customer churn.
